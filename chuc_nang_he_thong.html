@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chức năng Hệ thống Xử lý NLP và Đồ thị Tri thức</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            margin: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 25px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 20px;
+        }
+        .function-group {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #e74c3c;
+        }
+        .function-item {
+            background-color: #ffffff;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 3px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .function-title {
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 8px;
+        }
+        .function-desc {
+            margin-bottom: 8px;
+        }
+        .function-input {
+            color: #27ae60;
+            font-style: italic;
+        }
+        .function-output {
+            color: #8e44ad;
+            font-style: italic;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 5px 0;
+        }
+        .tech-stack {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<h1>CHỨC NĂNG HỆ THỐNG XỬ LÝ NLP VÀ ĐỒ THỊ TRI THỨC TIẾNG VIỆT</h1>
+
+<h2>1. MODULE XỬ LÝ NGÔN NGỮ TỰ NHIÊN (NLP CORE)</h2>
+
+<div class="function-group">
+    <h3>1.1 Chức năng Tiền xử lý Văn bản</h3>
+    
+    <div class="function-item">
+        <div class="function-title">1.1.1 Chuẩn hóa văn bản đầu vào</div>
+        <div class="function-desc">Làm sạch và chuẩn hóa văn bản tin tức tiếng Việt từ các nguồn khác nhau</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Văn bản thô từ tin tức, blog, báo chí</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Văn bản đã được chuẩn hóa, loại bỏ nhiễu</div>
+        <ul>
+            <li>Loại bỏ ký tự đặc biệt, HTML tags, URL</li>
+            <li>Chuẩn hóa dấu câu và khoảng trắng</li>
+            <li>Xử lý encoding UTF-8 cho tiếng Việt</li>
+            <li>Phát hiện và xử lý văn bản spam/quảng cáo</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">1.1.2 Tách từ và Gán nhãn từ loại (POS Tagging)</div>
+        <div class="function-desc">Sử dụng PhoBERT để thực hiện tách từ chính xác cho tiếng Việt</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Câu văn tiếng Việt đã chuẩn hóa</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Danh sách từ với nhãn từ loại tương ứng</div>
+        <ul>
+            <li>Tách từ ghép và từ đơn tiếng Việt</li>
+            <li>Gán nhãn từ loại (danh từ, động từ, tính từ, v.v.)</li>
+            <li>Xử lý từ viết tắt và từ nước ngoài</li>
+            <li>Độ chính xác đạt >95% trên tập dữ liệu chuẩn</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">1.1.3 Phân tích cú pháp phụ thuộc (Dependency Parsing)</div>
+        <div class="function-desc">Xây dựng cây cú pháp để hiểu mối quan hệ giữa các từ trong câu</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Câu đã được tách từ và gán nhãn</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Cây cú pháp phụ thuộc với các mối quan hệ ngữ pháp</div>
+        <ul>
+            <li>Xác định chủ ngữ, vị ngữ, tân ngữ</li>
+            <li>Phát hiện các mệnh đề phụ và quan hệ bổ nghĩa</li>
+            <li>Hỗ trợ câu phức và câu ghép tiếng Việt</li>
+        </ul>
+    </div>
+</div>
+
+<div class="function-group">
+    <h3>1.2 Chức năng Nhận diện Thực thể có Tên (NER)</h3>
+    
+    <div class="function-item">
+        <div class="function-title">1.2.1 Nhận diện thực thể cơ bản</div>
+        <div class="function-desc">Tự động phát hiện và phân loại các thực thể trong văn bản tiếng Việt</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Văn bản đã được tiền xử lý</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Danh sách thực thể với nhãn phân loại</div>
+        <ul>
+            <li><strong>PERSON:</strong> Tên người (Nguyễn Văn A, Trần Thị B)</li>
+            <li><strong>ORGANIZATION:</strong> Tên tổ chức, công ty, cơ quan</li>
+            <li><strong>LOCATION:</strong> Địa danh, thành phố, quốc gia</li>
+            <li><strong>DATE:</strong> Ngày tháng, thời gian</li>
+            <li><strong>MONEY:</strong> Số tiền, đơn vị tiền tệ</li>
+            <li><strong>EVENT:</strong> Sự kiện, hội nghị, lễ hội</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">1.2.2 Chuẩn hóa thực thể (Entity Resolution)</div>
+        <div class="function-desc">Xử lý các thực thể đồng nghĩa và liên kết với cơ sở tri thức</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Danh sách thực thể thô</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Thực thể đã được chuẩn hóa và liên kết</div>
+        <ul>
+            <li>Phát hiện các tên gọi khác nhau của cùng một thực thể</li>
+            <li>Liên kết với cơ sở dữ liệu tri thức có sẵn</li>
+            <li>Xử lý tên viết tắt và tên đầy đủ</li>
+            <li>Phân biệt thực thể cùng tên nhưng khác nghĩa</li>
+        </ul>
+    </div>
+</div>
+
+<div class="function-group">
+    <h3>1.3 Chức năng Trích xuất Quan hệ (RE)</h3>
+    
+    <div class="function-item">
+        <div class="function-title">1.3.1 Phát hiện quan hệ giữa thực thể</div>
+        <div class="function-desc">Sử dụng mô hình Transformer để trích xuất mối quan hệ semantic</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Cặp thực thể trong cùng một câu</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Loại quan hệ và độ tin cậy</div>
+        <ul>
+            <li><strong>WORK_FOR:</strong> Quan hệ làm việc (A làm việc tại B)</li>
+            <li><strong>LOCATED_IN:</strong> Quan hệ địa lý (A nằm ở B)</li>
+            <li><strong>BORN_IN:</strong> Quan hệ sinh ra (A sinh ra tại B)</li>
+            <li><strong>PARTICIPATE_IN:</strong> Quan hệ tham gia (A tham gia B)</li>
+            <li><strong>LEAD_BY:</strong> Quan hệ lãnh đạo (A được lãnh đạo bởi B)</li>
+            <li><strong>HAPPEN_AT:</strong> Quan hệ thời gian/địa điểm sự kiện</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">1.3.2 Tạo bộ ba tri thức (Knowledge Triplets)</div>
+        <div class="function-desc">Chuyển đổi quan hệ thành định dạng RDF (Subject-Predicate-Object)</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Thực thể và quan hệ đã trích xuất</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Bộ ba tri thức chuẩn (S, P, O)</div>
+        <ul>
+            <li>Chuẩn hóa theo định dạng RDF/OWL</li>
+            <li>Gán URI duy nhất cho mỗi thực thể</li>
+            <li>Xác định độ tin cậy của mỗi bộ ba</li>
+            <li>Kiểm tra tính nhất quán logic</li>
+        </ul>
+    </div>
+</div>
+
+<h2>2. MODULE CƠ SỞ DỮ LIỆU ĐỒ THỊ TRI THỨC</h2>
+
+<div class="function-group">
+    <h3>2.1 Chức năng Quản lý Cơ sở dữ liệu Neo4j</h3>
+    
+    <div class="function-item">
+        <div class="function-title">2.1.1 Lưu trữ đồ thị tri thức</div>
+        <div class="function-desc">Quản lý và lưu trữ các nút thực thể và cạnh quan hệ trong Neo4j</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Bộ ba tri thức (S, P, O)</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Đồ thị tri thức trong Neo4j</div>
+        <ul>
+            <li>Tạo nút (Node) cho mỗi thực thể duy nhất</li>
+            <li>Tạo cạnh (Relationship) cho mỗi quan hệ</li>
+            <li>Gán thuộc tính metadata (nguồn, thời gian, độ tin cậy)</li>
+            <li>Hỗ trợ cập nhật và xóa tri thức</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">2.1.2 Truy vấn đồ thị bằng Cypher</div>
+        <div class="function-desc">Cung cấp API truy vấn mạnh mẽ để khám phá tri thức</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Câu truy vấn Cypher hoặc tham số tìm kiếm</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Kết quả truy vấn dạng JSON</div>
+        <ul>
+            <li>Tìm kiếm thực thể theo tên hoặc thuộc tính</li>
+            <li>Khám phá mối quan hệ đa cấp (multi-hop)</li>
+            <li>Tính toán độ trung tâm và tầm quan trọng của nút</li>
+            <li>Phát hiện cộng đồng và cụm thực thể</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">2.1.3 Tối ưu hóa hiệu năng</div>
+        <div class="function-desc">Đảm bảo hiệu năng cao cho cơ sở dữ liệu lớn</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Yêu cầu tối ưu hóa</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Hệ thống được tối ưu hóa</div>
+        <ul>
+            <li>Tạo index cho các thuộc tính quan trọng</li>
+            <li>Phân vùng dữ liệu theo chủ đề</li>
+            <li>Cache kết quả truy vấn phổ biến</li>
+            <li>Giám sát và báo cáo hiệu năng</li>
+        </ul>
+    </div>
+</div>
+
+<h2>3. MODULE API VÀ BACKEND</h2>
+
+<div class="function-group">
+    <h3>3.1 Chức năng API RESTful</h3>
+    
+    <div class="function-item">
+        <div class="function-title">3.1.1 API xử lý văn bản</div>
+        <div class="function-desc">Endpoint để xử lý văn bản đầu vào và trích xuất tri thức</div>
+        <div class="function-input"><strong>Đầu vào:</strong> HTTP POST với văn bản JSON</div>
+        <div class="function-output"><strong>Đầu ra:</strong> JSON chứa thực thể và quan hệ</div>
+        <ul>
+            <li><code>POST /api/process-text</code> - Xử lý văn bản mới</li>
+            <li><code>POST /api/batch-process</code> - Xử lý hàng loạt văn bản</li>
+            <li><code>GET /api/processing-status/{job_id}</code> - Kiểm tra trạng thái xử lý</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">3.1.2 API truy vấn tri thức</div>
+        <div class="function-desc">Endpoint để tìm kiếm và truy vấn đồ thị tri thức</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Tham số truy vấn HTTP GET/POST</div>
+        <div class="function-output"><strong>Đầu ra:</strong> JSON chứa kết quả truy vấn</div>
+        <ul>
+            <li><code>GET /api/entities/{entity_name}</code> - Tìm thông tin thực thể</li>
+            <li><code>GET /api/relationships/{entity1}/{entity2}</code> - Tìm quan hệ</li>
+            <li><code>POST /api/graph-query</code> - Truy vấn đồ thị phức tạp</li>
+            <li><code>GET /api/graph-stats</code> - Thống kê đồ thị</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">3.1.3 API quản lý hệ thống</div>
+        <div class="function-desc">Endpoint để quản lý và giám sát hệ thống</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Yêu cầu quản trị</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Trạng thái hệ thống</div>
+        <ul>
+            <li><code>GET /api/health</code> - Kiểm tra sức khỏe hệ thống</li>
+            <li><code>GET /api/metrics</code> - Metrics hiệu năng</li>
+            <li><code>POST /api/retrain-model</code> - Huấn luyện lại mô hình</li>
+            <li><code>DELETE /api/clear-cache</code> - Xóa cache</li>
+        </ul>
+    </div>
+</div>
+
+<h2>4. MODULE GIAO DIỆN NGƯỜI DÙNG (FRONTEND)</h2>
+
+<div class="function-group">
+    <h3>4.1 Chức năng Dashboard Chính</h3>
+    
+    <div class="function-item">
+        <div class="function-title">4.1.1 Giao diện tải lên văn bản</div>
+        <div class="function-desc">Cho phép người dùng nhập hoặc tải lên văn bản để xử lý</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Văn bản từ người dùng</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Kết quả xử lý hiển thị trực quan</div>
+        <ul>
+            <li>Nhập văn bản trực tiếp vào text area</li>
+            <li>Tải lên file văn bản (.txt, .docx, .pdf)</li>
+            <li>Nhập URL để crawl nội dung web</li>
+            <li>Hiển thị tiến trình xử lý real-time</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">4.1.2 Hiển thị kết quả NLP</div>
+        <div class="function-desc">Trực quan hóa kết quả nhận diện thực thể và quan hệ</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Kết quả từ API NLP</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Giao diện hiển thị có màu sắc</div>
+        <ul>
+            <li>Highlight thực thể với màu sắc theo loại</li>
+            <li>Hiển thị bảng danh sách thực thể đã trích xuất</li>
+            <li>Hiển thị bảng quan hệ với độ tin cậy</li>
+            <li>Export kết quả ra CSV/JSON</li>
+        </ul>
+    </div>
+</div>
+
+<div class="function-group">
+    <h3>4.2 Chức năng Trực quan hóa Đồ thị</h3>
+    
+    <div class="function-item">
+        <div class="function-title">4.2.1 Vẽ đồ thị tương tác với D3.js</div>
+        <div class="function-desc">Hiển thị đồ thị tri thức dưới dạng network graph tương tác</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Dữ liệu đồ thị từ Neo4j</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Đồ thị tương tác trên web</div>
+        <ul>
+            <li>Hiển thị nút thực thể với kích thước theo tầm quan trọng</li>
+            <li>Hiển thị cạnh quan hệ với nhãn và màu sắc</li>
+            <li>Zoom, pan, drag các nút trong đồ thị</li>
+            <li>Click vào nút để xem thông tin chi tiết</li>
+            <li>Filter theo loại thực thể hoặc quan hệ</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">4.2.2 Tìm kiếm và khám phá tri thức</div>
+        <div class="function-desc">Công cụ tìm kiếm mạnh mẽ để khám phá mối quan hệ</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Từ khóa tìm kiếm từ người dùng</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Kết quả tìm kiếm và đồ thị liên quan</div>
+        <ul>
+            <li>Tìm kiếm thực thể theo tên (autocomplete)</li>
+            <li>Tìm đường đi ngắn nhất giữa 2 thực thể</li>
+            <li>Khám phá láng giềng của một thực thể</li>
+            <li>Tìm kiếm theo pattern quan hệ</li>
+            <li>Lưu và chia sẻ kết quả tìm kiếm</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">4.2.3 Phân tích và thống kê đồ thị</div>
+        <div class="function-desc">Cung cấp các chỉ số phân tích đồ thị tri thức</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Yêu cầu phân tích từ người dùng</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Biểu đồ và báo cáo thống kê</div>
+        <ul>
+            <li>Thống kê số lượng nút và cạnh theo loại</li>
+            <li>Phân tích độ trung tâm (centrality) của thực thể</li>
+            <li>Phát hiện cộng đồng (community detection)</li>
+            <li>Biểu đồ phân bố degree của các nút</li>
+            <li>Timeline của các sự kiện và quan hệ</li>
+        </ul>
+    </div>
+</div>
+
+<h2>5. MODULE ĐÁNH GIÁ VÀ GIÁM SÁT</h2>
+
+<div class="function-group">
+    <h3>5.1 Chức năng Đánh giá Hiệu năng</h3>
+    
+    <div class="function-item">
+        <div class="function-title">5.1.1 Đánh giá mô hình NLP</div>
+        <div class="function-desc">Tính toán các chỉ số đánh giá cho NER và RE</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Dữ liệu test có nhãn chuẩn</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Báo cáo đánh giá chi tiết</div>
+        <ul>
+            <li>Precision, Recall, F1-Score cho NER</li>
+            <li>Accuracy cho phân loại quan hệ</li>
+            <li>Confusion Matrix và Classification Report</li>
+            <li>Đánh giá theo từng loại thực thể/quan hệ</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">5.1.2 Giám sát hiệu năng hệ thống</div>
+        <div class="function-desc">Theo dõi hiệu năng runtime và tài nguyên hệ thống</div>
+        <div class="function-input"><strong>Đầu vào:</strong> Metrics từ hệ thống</div>
+        <div class="function-output"><strong>Đầu ra:</strong> Dashboard giám sát</div>
+        <ul>
+            <li>Thời gian xử lý văn bản (latency)</li>
+            <li>Throughput (số văn bản xử lý/giây)</li>
+            <li>Sử dụng CPU, RAM, GPU</li>
+            <li>Kích thước và tốc độ tăng trưởng của đồ thị</li>
+            <li>Cảnh báo khi hiệu năng giảm</li>
+        </ul>
+    </div>
+</div>
+
+<h2>6. CÔNG NGHỆ VÀ KIẾN TRÚC HỆ THỐNG</h2>
+
+<div class="tech-stack">
+<strong>Backend:</strong>
+- Python 3.8+ với FastAPI framework
+- PhoBERT (transformers library) cho NLP
+- Neo4j Graph Database với py2neo driver
+- Redis cho caching và session management
+- Celery cho xử lý bất đồng bộ
+
+<strong>Frontend:</strong>
+- React.js 18+ với TypeScript
+- D3.js cho visualization đồ thị
+- Material-UI hoặc Ant Design cho UI components
+- Axios cho HTTP client
+- React Query cho state management
+
+<strong>Infrastructure:</strong>
+- Docker containers cho deployment
+- Nginx reverse proxy
+- PostgreSQL cho metadata storage
+- Elasticsearch cho full-text search (optional)
+- Prometheus + Grafana cho monitoring
+</div>
+
+<h2>7. YÊU CẦU HIỆU NĂNG VÀ CHẤT LƯỢNG</h2>
+
+<div class="function-group">
+    <div class="function-item">
+        <div class="function-title">Yêu cầu hiệu năng</div>
+        <ul>
+            <li>Thời gian xử lý văn bản: < 2 giây cho 1000 từ</li>
+            <li>Thời gian truy vấn đồ thị: < 1 giây cho truy vấn đơn giản</li>
+            <li>Hỗ trợ đồng thời: 100+ người dùng</li>
+            <li>Khả năng mở rộng: 1 triệu+ nút trong đồ thị</li>
+        </ul>
+    </div>
+
+    <div class="function-item">
+        <div class="function-title">Yêu cầu chất lượng</div>
+        <ul>
+            <li>F1-Score NER: ≥ 85%</li>
+            <li>F1-Score RE: ≥ 80%</li>
+            <li>Uptime hệ thống: ≥ 99%</li>
+            <li>Độ chính xác tri thức: ≥ 90%</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
